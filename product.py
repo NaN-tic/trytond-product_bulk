@@ -30,6 +30,22 @@ class TemplateProductPackaging(ModelSQL, ModelView):
             },
         )
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.packaging_product:
+            parts.append(self.packaging_product.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('packaging_product.rec_name', *clause[1:]),
+            ]
+
 
 class ExtraProductPackaging(ModelSQL, ModelView):
     "Template - Product Packaging"
@@ -45,6 +61,18 @@ class ExtraProductPackaging(ModelSQL, ModelView):
     def on_change_with_unit(self, name=None):
         if self.extra_product:
             return self.extra_product.default_uom.id
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
 
 
 class Template(metaclass=PoolMeta):
