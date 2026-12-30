@@ -201,3 +201,15 @@ msgstr "Crear productes envasats"
 msgctxt "view:product.template:"
 msgid "Packaging Products"
 msgstr "Envasos de producte"
+
+msgctxt "model:ir.model.button,string:create_packaging_products_button"
+msgid "Create packaging products"
+msgstr "Crea productes envasats"
+
+msgctxt "model:product.template-extra.product,string:"
+msgid "Product Template - Extra Product"
+msgstr "Plantilla de producte - Producte addicional"
+
+msgctxt "model:product.template-product.packaging,string:"
+msgid "Product Template - Product Packaging"
+msgstr "Plantilla de producte - Envàs del producte"
